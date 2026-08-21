@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Hotel Plaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+</head>
+<body class="admin-body">
+
+  <!-- Admin topbar -->
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <a href="/" class="logo">HOTEL <span>PLAZA</span> <em>Admin</em></a>
+      <div class="admin-actions">
+        <a href="/" class="btn btn-outline btn-sm">&larr; View Site</a>
+        <button class="btn btn-gold btn-sm" id="adminLogout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login gate -->
+  <div class="container admin-login-wrap" id="adminLogin">
+    <form id="adminLoginForm" class="booking-form admin-login-card" novalidate>
+      <p class="eyebrow" style="text-align:center">RESTRICTED AREA</p>
+      <h2 style="text-align:center;color:var(--navy);margin-bottom:24px">Admin Login</h2>
+      <div class="field">
+        <label for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@hotelplaza.com" required />
+      </div>
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="••••••••" required />
+      </div>
+      <div class="form-alert" id="adminAlert" hidden></div>
+      <button type="submit" class="btn btn-gold btn-block">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Panel -->
+  <main class="container admin-panel" id="adminPanel" hidden>
+    <h1 class="admin-title">Dashboard</h1>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <section class="admin-section">
+      <h2>Room Bookings</h2>
+      <div class="table-wrap">
+        <table class="admin-table" id="bookingsTable">
+          <thead><tr><th>ID</th><th>Guest</th><th>Email</th><th>Room</th><th>Dates</th><th>Guests</th><th>Total</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" data-empty-for="bookingsTable" hidden>No bookings yet.</p>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Ticket Sales (Casino &amp; Pool)</h2>
+      <div class="table-wrap">
+        <table class="admin-table" id="ticketsTable">
+          <thead><tr><th>Code</th><th>Type</th><th>Date</th><th>Qty</th><th>Total</th><th>Purchased By</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" data-empty-for="ticketsTable" hidden>No tickets sold yet.</p>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Registered Users</h2>
+      <div class="table-wrap">
+        <table class="admin-table" id="usersTable">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Bookings</th><th>Tickets</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

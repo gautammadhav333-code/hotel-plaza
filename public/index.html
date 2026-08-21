@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Plaza | Luxury Stays in the Heart of the City</title>
+  <meta name="description" content="Hotel Plaza offers elegant rooms, world-class amenities, casino & pool passes, and seamless online booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">HOTEL <span>PLAZA</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html" id="adminLink" hidden>Admin</a>
+      </nav>
+      <div class="auth-area">
+        <button class="btn btn-outline btn-sm" id="installBtn" hidden>&#11015; Install App</button>
+        <button class="btn btn-outline btn-sm" id="loginBtn">Login</button>
+        <div class="user-chip" id="userChip" hidden>
+          <button class="user-name" id="userName"></button>
+          <button class="user-logout" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <p class="hero-eyebrow">WELCOME TO HOTEL PLAZA</p>
+      <h1>Experience Timeless<br />Luxury &amp; Comfort</h1>
+      <p class="hero-sub">Elegant rooms, exceptional dining, casino thrills, and heartfelt service in the heart of the city.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-gold">Book Your Stay</a>
+        <a href="#tickets" class="btn btn-outline">Casino &amp; Pool Passes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section class="section section-alt" id="rooms">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">ACCOMMODATION</p>
+        <h2>Our Rooms &amp; Suites</h2>
+        <p class="section-sub">Choose from thoughtfully designed spaces tailored to your comfort.</p>
+      </div>
+      <div class="rooms-grid" id="roomsGrid">
+        <p class="loading">Loading rooms…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="section" id="amenities">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FACILITIES</p>
+        <h2>Hotel Amenities</h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity"><div class="icon">&#127869;</div><h3>Fine Dining</h3><p>Rooftop restaurant &amp; lounge bar.</p></div>
+        <div class="amenity"><div class="icon">&#127946;</div><h3>Infinity Pool</h3><p>Heated pool with skyline views.</p></div>
+        <div class="amenity"><div class="icon">&#127183;</div><h3>Plaza Casino</h3><p>Poker, roulette &amp; blackjack nightly.</p></div>
+        <div class="amenity"><div class="icon">&#128170;</div><h3>Fitness Center</h3><p>Modern gym open 24 hours.</p></div>
+        <div class="amenity"><div class="icon">&#128666;</div><h3>Airport Shuttle</h3><p>Complimentary transfers on request.</p></div>
+        <div class="amenity"><div class="icon">&#128337;</div><h3>24/7 Service</h3><p>Concierge &amp; room service anytime.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tickets -->
+  <section class="section section-alt" id="tickets">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">EXPERIENCES</p>
+        <h2>Casino &amp; Pool Tickets</h2>
+        <p class="section-sub">Purchase your passes online — log in and skip the queue.</p>
+      </div>
+      <div class="tickets-grid" id="ticketsGrid">
+        <p class="loading">Loading tickets…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section" id="booking">
+    <div class="container booking-wrap">
+      <div class="section-head">
+        <p class="eyebrow">RESERVATIONS</p>
+        <h2>Book Your Stay</h2>
+        <p class="section-sub">Reserve directly with us for the best available rate.</p>
+      </div>
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="login-note" id="loginNote">
+          &#128274; You must be logged in to book. <a href="#" id="noteLoginLink">Login or create an account</a>.
+        </div>
+        <div class="form-row form-row-4">
+          <div class="field">
+            <label for="roomId">Room Type *</label>
+            <select id="roomId" name="roomId" required>
+              <option value="">Select a room…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="checkIn">Check-in *</label>
+            <input type="date" id="checkIn" name="checkIn" required />
+          </div>
+          <div class="field">
+            <label for="checkOut">Check-out *</label>
+            <input type="date" id="checkOut" name="checkOut" required />
+          </div>
+          <div class="field">
+            <label for="guests">Guests *</label>
+            <select id="guests" name="guests" required>
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="estimate" id="estimate" hidden></div>
+        <div class="form-alert" id="formAlert" hidden></div>
+        <button type="submit" class="btn btn-gold btn-block" id="submitBtn">Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo-footer">HOTEL <span>PLAZA</span></h3>
+        <p>Where every stay becomes a memory. Visit us and experience true hospitality.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>12 Plaza Avenue, City Center<br />+1 (555) 123-4567<br />stay@hotelplaza.com</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="#rooms">Rooms</a><br /><a href="#tickets">Casino &amp; Pool</a><br /><a href="#booking">Book Now</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Hotel Plaza. All rights reserved.</div>
+  </footer>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="authModal" aria-label="Close">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <div class="form-alert" id="loginAlert" hidden></div>
+        <button type="submit" class="btn btn-gold btn-block">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" hidden novalidate>
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="John Doe" required />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password <small>(min 6 characters)</small></label>
+          <input type="password" id="regPassword" placeholder="••••••••" required />
+        </div>
+        <div class="form-alert" id="registerAlert" hidden></div>
+        <button type="submit" class="btn btn-gold btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Account Modal -->
+  <div class="modal" id="accountModal" hidden>
+    <div class="modal-card account-card">
+      <button class="modal-close" data-close="accountModal" aria-label="Close">&times;</button>
+      <h3 id="accountTitle">My Account</h3>
+      <div id="accountContent" class="account-content"><p class="loading">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close="modal" aria-label="Close">&times;</button>
+      <div class="modal-icon">&#10003;</div>
+      <h3 id="modalTitle">Confirmed</h3>
+      <p id="modalText"></p>
+      <button class="btn btn-gold" data-close="modal">Done</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

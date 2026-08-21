@@ -1,0 +1,17 @@
+{
+  "name": "hotel-plaza",
+  "version": "1.0.0",
+  "description": "Hotel Plaza - professional hotel website with booking backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "netlify dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^7.8.0",
+    "express": "^4.19.2"
+  }
+}
